@@ -1,6 +1,6 @@
 # MagicMirror — Oslo Edition
 
-Custom MagicMirror setup for a Raspberry Pi behind a physical mirror. Oslo-focused: local time, Ruter public transport departures, Norwegian holidays, and weather.
+Custom MagicMirror setup for a display behind a physical mirror. Oslo-focused: local time, Ruter public transport departures, Norwegian holidays, and weather.
 
 Upstream: [MagicMirrorOrg/MagicMirror](https://github.com/MagicMirrorOrg/MagicMirror). Fork lives at `nrkno/MagicMirror`.
 
@@ -39,21 +39,48 @@ To open a native Electron window instead of the browser:
 ./node_modules/.bin/electron js/electron.js
 ```
 
-### On the Pi (with a real screen)
+### The mirror machine
 
+The mirror runs on a **Lenovo ThinkStation P3 Tiny Gen 2** (x86-64, Ubuntu 26.04), not a Raspberry Pi. The repo lives at `~/Desktop/MagicMirror`.
+
+From a terminal in the desktop session (not over SSH):
 ```sh
 npm start
 ```
 
-This runs `start:wayland`. Requires a display attached to the Pi.
+This runs `start:wayland` (Ubuntu's default). If the desktop runs X11, use `npm run start:x11`.
 
-### On the Pi (headless, for testing)
+### Headless, for testing (e.g. over SSH)
 
-`npm start` fails without a Wayland compositor. Use Xvfb:
+`npm start` fails without a display. Use Xvfb:
 ```sh
 xvfb-run -a env DISPLAY=:99 ELECTRON_OZONE_PLATFORM_HINT=x11 ./node_modules/.bin/electron . --no-sandbox
 ```
-Requires `apt install xvfb`.
+Requires `apt install xvfb`. Xvfb is a virtual screen, so nothing appears on a monitor. To see the page from your Mac, tunnel the port and open http://localhost:8080:
+```sh
+ssh -L 8080:localhost:8080 <user>@<mirror-host>
+```
+If the old layout shows up, a local MagicMirror server on the Mac is probably answering instead of the tunnel. Stop it (`lsof -ti :8080`) or open http://127.0.0.1:8080.
+
+### Autostart (survives power loss)
+
+1. **BIOS:** press F1 at boot, set **Power → After Power Loss → Power On**. Without this the PC stays off after a power cut.
+2. **Ubuntu:** turn on automatic login (Settings → System → Users), and turn off screen lock and screen blanking (Settings → Power).
+3. **Service:** from a terminal in the desktop session:
+   ```sh
+   mkdir -p ~/.config/systemd/user
+   cp scripts/magicmirror.service ~/.config/systemd/user/
+   systemctl --user daemon-reload
+   systemctl --user enable --now magicmirror.service
+   ```
+   The service file assumes the repo is at `~/Desktop/MagicMirror`. Adjust the paths in it if not.
+
+Useful commands:
+```sh
+systemctl --user status magicmirror     # is it running?
+journalctl --user -u magicmirror -f     # live logs
+systemctl --user restart magicmirror    # after git pull or config changes
+```
 
 ## Config
 
@@ -99,3 +126,4 @@ Node 24 via nvm is required. The system Node on Linux was too old — install nv
 - If you add a private API key later, use `config/config.js.template` instead — put `${MY_SECRET}` placeholders in it and MagicMirror will compile it to `config.js` at startup using environment variables. Commit the template, not the compiled file.
 - `modules/` third-party modules should each be gitignored or tracked separately
 - Keep `node_modules/` out of commits (already in `.gitignore`)
+- Never open pull requests against upstream (MagicMirrorOrg). GitHub defaults to upstream for forks, so always pass `--repo nrkno/MagicMirror` to `gh pr create`, or choose the fork as base on the website.

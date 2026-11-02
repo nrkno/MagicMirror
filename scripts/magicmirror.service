@@ -1,0 +1,20 @@
+# systemd user service that starts MagicMirror with the desktop session
+# and restarts it if it crashes. Setup steps are in CLAUDE.md ("Autostart").
+#
+# Electron is called directly instead of `npm start`, because nvm (and so
+# node/npm) is not loaded when services start. Electron needs no system Node.
+# --ozone-platform-hint=auto works under both Wayland and X11.
+
+[Unit]
+Description=MagicMirror
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+WorkingDirectory=%h/Desktop/MagicMirror
+ExecStart=%h/Desktop/MagicMirror/node_modules/.bin/electron js/electron.js --ozone-platform-hint=auto
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=graphical-session.target
