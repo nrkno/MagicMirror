@@ -48,6 +48,8 @@ module.exports = NodeHelper.create({
 	},
 
 	async fetchWeather(config) {
+		// After a success, wait the normal interval. After a failure (e.g. network not up yet at boot), retry soon.
+		let delay = Math.max(10 * 60 * 1000, config.updateInterval);
 		try {
 			const url = new URL("https://api.met.no/weatherapi/locationforecast/2.0/compact");
 			url.searchParams.set("lat", config.lat);
@@ -72,8 +74,9 @@ module.exports = NodeHelper.create({
 				}
 			});
 		} catch (error) {
-			console.error("[MMM-PortraitBoard] Yr:", error.message);
+			console.error("[MMM-PortraitBoard] Yr:", error.message, "- retrying in 1 min");
+			delay = 60 * 1000;
 		}
-		this.timers[config.identifier] = setTimeout(() => this.fetchWeather(config), Math.max(10 * 60 * 1000, config.updateInterval));
+		this.timers[config.identifier] = setTimeout(() => this.fetchWeather(config), delay);
 	}
 });
