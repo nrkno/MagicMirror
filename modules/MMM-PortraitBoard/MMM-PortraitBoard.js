@@ -8,7 +8,7 @@ Module.register("MMM-PortraitBoard", {
 		weatherUpdateInterval: 30 * 60 * 1000,
 		weatherMaxAge: 90 * 60 * 1000,
 		departuresMaxAge: 2 * 60 * 1000,
-		walkMinutes: { Marienlyst: 5, Majorstuen: 10 },
+		walkMinutes: { Marienlyst: 5, Majorstuen: 8 },
 		maxBusDepartures: 5,
 		maxMetroDepartures: 6,
 		// When the internet is unreachable, the board shows only the clock and date.
@@ -146,7 +146,7 @@ Module.register("MMM-PortraitBoard", {
 		return this.departures
 			.filter((stop) => stop.name.toLowerCase().includes(stopName.toLowerCase()))
 			.flatMap((stop) => stop.departures)
-			.filter((dep) => dep.mode === mode && (new Date(dep.expectedTime).getTime() - now) / 60000 >= walk)
+			.filter((dep) => dep.mode === mode && Math.ceil((new Date(dep.expectedTime).getTime() - now) / 60000) >= walk)
 			.sort((a, b) => new Date(a.expectedTime) - new Date(b.expectedTime))
 			.slice(0, limit);
 	},

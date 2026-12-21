@@ -23,7 +23,7 @@ let config = {
 				timezone: "Europe/Oslo",
 				homeHour: 14,
 				homeMinute: 30,
-				walkMinutes: { Marienlyst: 5, Majorstuen: 10 }
+				walkMinutes: { Marienlyst: 5, Majorstuen: 8 }
 			}
 		},
 		{
@@ -43,7 +43,7 @@ let config = {
 				maxDepartures: 16,
 				updateInterval: 30 * 1000,
 				excludeStops: ["Vestre Aker kirke"],
-				walkMinutes: { Marienlyst: 5, Majorstuen: 10 }
+				walkMinutes: { Marienlyst: 5, Majorstuen: 8 }
 			}
 		},
 	]
