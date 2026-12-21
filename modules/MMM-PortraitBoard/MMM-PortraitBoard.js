@@ -155,7 +155,10 @@ Module.register("MMM-PortraitBoard", {
 		const group = this.element("div", "portrait-departure-group");
 		const heading = this.element("div", "portrait-group-header");
 		heading.appendChild(this.element("h3", "portrait-group-heading", `${title} · ${stopName}`));
-		if (mode === "metro") heading.appendChild(this.element("span", "portrait-track-heading", "Spor"));
+		if (mode === "metro") {
+			heading.appendChild(this.element("span", "portrait-track-heading", "Spor"));
+			heading.appendChild(this.element("span", "portrait-time-heading", "Tid"));
+		}
 		group.appendChild(heading);
 		const limit = mode === "metro" ? this.config.maxMetroDepartures : this.config.maxBusDepartures;
 		const reachable = this.departuresFor(stopName, mode, now, limit);
