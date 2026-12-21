@@ -82,6 +82,53 @@ journalctl --user -u magicmirror -f     # live logs
 systemctl --user restart magicmirror    # after git pull or config changes
 ```
 
+After changing `scripts/magicmirror.service`, copy it to `~/.config/systemd/user/` again and run `systemctl --user daemon-reload`. The service file in the repo is only a template; systemd reads the copy.
+
+The service waits up to 60 s for DNS (`ExecStartPre`) before starting. User services cannot order after `network-online.target`, and without the wait the first Yr/Ruter fetches fail at boot and data only shows after the modules' 1-minute retry.
+
+### Display: portrait on the 4K TV
+
+The TV is a Samsung 43" 4K, used in portrait, at 3840x2160@30 Hz (the TV's preferred mode). The session is GNOME on Wayland, so `xrandr` does not work. Settings are saved in `~/.config/monitors.xml` on the mirror (a copy of the working file is below).
+
+Gotchas learned the hard way:
+- **Rotation names differ.** `monitors.xml` and the live D-Bus API (`org.gnome.Mutter.DisplayConfig`) use opposite names for the same turn. The upright portrait setting is `<rotation>left</rotation>` in the file and transform `1` in `ApplyMonitorsConfig`.
+- **Match the monitor serial.** The file only applies if the connector, vendor, product and serial match the connected TV. Get them from `GetCurrentState`. A config for a previous monitor is silently ignored.
+- **Over SSH, apply changes with method `1` (temporary).** Method `2` (persistent) makes GNOME show a "Keep changes?" dialog on the screen and revert after about 20 s if nobody clicks it. Write `monitors.xml` yourself to make a change survive reboots.
+- Over SSH, set `DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus` before using `gdbus`. Get the current serial from `GetCurrentState` (first value) for `ApplyMonitorsConfig`.
+
+```xml
+<monitors version="2">
+  <configuration>
+    <layoutmode>logical</layoutmode>
+    <logicalmonitor>
+      <x>0</x>
+      <y>0</y>
+      <scale>1</scale>
+      <primary>yes</primary>
+      <transform>
+        <rotation>left</rotation>
+        <flipped>no</flipped>
+      </transform>
+      <monitor>
+        <monitorspec>
+          <connector>HDMI-1</connector>
+          <vendor>SAM</vendor>
+          <product>SAMSUNG</product>
+          <serial>0x01000e00</serial>
+        </monitorspec>
+        <mode>
+          <width>3840</width>
+          <height>2160</height>
+          <rate>30.000</rate>
+        </mode>
+      </monitor>
+    </logicalmonitor>
+  </configuration>
+</monitors>
+```
+
+The portrait layout is a 9:16 column that fills the screen height, so it scales to 4K without changes.
+
 ## Config
 
 Config lives at `config/config.js`. Create it from the sample if it doesn't exist:
