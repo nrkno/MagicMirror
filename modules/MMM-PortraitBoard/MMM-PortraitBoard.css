@@ -33,10 +33,10 @@ body:has(.portrait-board) .region.fullscreen.above .module-content { height: 100
 .portrait-group-header { display: flex; justify-content: space-between; align-items: baseline; gap: 2cqw; margin-bottom: 1cqw; }
 .portrait-group-heading { margin: 0; font-size: 3.8cqw; line-height: 1.2; font-weight: 700; color: var(--portrait-secondary); }
 .portrait-track-heading { font-size: 2.8cqw; font-weight: 700; color: var(--portrait-secondary); text-align: center; width: 7cqw; flex: none; }
-.portrait-time-heading { font-size: 2.8cqw; font-weight: 700; color: var(--portrait-secondary); text-align: right; width: 16cqw; flex: none; }
+.portrait-time-heading { font-size: 2.8cqw; font-weight: 700; color: var(--portrait-secondary); text-align: right; width: 23cqw; flex: none; }
 .portrait-group-header .portrait-group-heading { flex: 1; min-width: 0; }
 .portrait-departure { display: grid; grid-template-columns: 13cqw minmax(0, 1fr) auto; align-items: center; gap: 2cqw; padding: 1cqw 0; border-bottom: 1px solid var(--portrait-rule); font-size: 5cqw; }
-.portrait-departure-metro { grid-template-columns: 13cqw minmax(0, 1fr) 7cqw 16cqw; }
+.portrait-departure-metro { grid-template-columns: 13cqw minmax(0, 1fr) 7cqw 23cqw; }
 .portrait-departure-metro .portrait-minutes { text-align: right; }
 .portrait-track { text-align: center; font-size: 4.4cqw; font-weight: 400; font-variant-numeric: tabular-nums; }
 .portrait-badge { width: 11cqw; text-align: center; padding: 1cqw 0; font-size: 4.4cqw; line-height: 1; font-weight: 800; background: #2772b6; }
