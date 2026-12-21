@@ -165,8 +165,8 @@ Module.register("MMM-PortraitBoard", {
 			const metroLine = mode === "metro" && ["1", "2", "3", "4", "5"].includes(String(dep.line)) ? ` portrait-metro-line-${dep.line}` : "";
 			row.appendChild(this.element("span", `portrait-badge portrait-${mode}${metroLine}`, dep.line));
 			row.appendChild(this.element("strong", "portrait-destination", dep.destination));
-			row.appendChild(this.element("span", "portrait-minutes", `${Math.max(0, Math.ceil((new Date(dep.expectedTime) - now) / 60000))} min`));
 			if (mode === "metro") row.appendChild(this.element("span", "portrait-track", dep.track || "–"));
+			row.appendChild(this.element("span", "portrait-minutes", `${Math.max(0, Math.ceil((new Date(dep.expectedTime) - now) / 60000))} min`));
 			group.appendChild(row);
 		}
 		return group;
