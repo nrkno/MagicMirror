@@ -6,7 +6,7 @@ body:has(.portrait-board) .region.fullscreen.above > .container { height: 100%; 
 body:has(.portrait-board) .region.fullscreen.above .module { margin: 0; width: min(100vw, 56.25vh); height: 100vh; }
 body:has(.portrait-board) .region.fullscreen.above .module-content { height: 100%; }
 
-.portrait-board { --portrait-primary: #fff; --portrait-secondary: #b8bec8; --portrait-rule: #3b414a; box-sizing: border-box; container-type: inline-size; width: 100%; height: 100%; overflow: hidden; background: #05080e; color: var(--portrait-primary); font-family: "NRK Sans", Arial, sans-serif; display: grid; grid-template-rows: auto 1fr; text-align: left; line-height: 1.2; }
+.portrait-board { --portrait-primary: #fff; --portrait-secondary: #b8bec8; --portrait-rule: #3b414a; box-sizing: border-box; container-type: inline-size; width: 100%; height: 100%; overflow: hidden; background: #000; color: var(--portrait-primary); font-family: "NRK Sans", Arial, sans-serif; display: grid; grid-template-rows: auto 1fr; text-align: left; line-height: 1.2; }
 .portrait-board * { box-sizing: border-box; }
 .portrait-masthead { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 2cqw; padding: 5cqw 5cqw 0; border: 0; margin: 0; line-height: 1.2; text-transform: none; }
 .portrait-date { grid-column: 1; grid-row: 2; color: var(--portrait-secondary); font-size: 3.7cqw; white-space: nowrap; margin-top: 1cqw; }
@@ -60,7 +60,7 @@ body:has(.portrait-board) .region.fullscreen.above .module-content { height: 100
 
 /* Side-by-side greeting comparison, opt-in via ?preview=messages. */
 body:has(.portrait-comparison) .region.fullscreen.above .module { width: 100vw; }
-.portrait-comparison { box-sizing: border-box; width: 100%; height: 100%; overflow-y: auto; padding: 24px; background: #05080e; color: #fff; font-family: "NRK Sans", Arial, sans-serif; }
+.portrait-comparison { box-sizing: border-box; width: 100%; height: 100%; overflow-y: auto; padding: 24px; background: #000; color: #fff; font-family: "NRK Sans", Arial, sans-serif; }
 .portrait-comparison-title { margin: 0 0 4px; font-size: 30px; }
 .portrait-comparison-note { margin: 0 0 24px; color: #b8bec8; font-size: 16px; }
 .portrait-comparison-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; max-width: 1500px; margin: 0 auto; }
