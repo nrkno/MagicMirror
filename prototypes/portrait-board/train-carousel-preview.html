@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Portrettskisse · roterende togavganger</title>
+  <link rel="stylesheet" href="../../modules/MMM-PortraitBoard/MMM-PortraitBoard.css" />
+  <style>
+    @import url("https://static.nrk.no/nrk-sans/latest/nrk-sans.min.css");
+    html, body { margin: 0; background: #000; }
+    .preview-frame { width: min(100vw, 56.25vh); margin: 0 auto; }
+    .portrait-board { height: auto; grid-template-rows: auto auto; }
+    .portrait-board .portrait-masthead { padding-top: 0; }
+    .portrait-board .portrait-body { padding-top: 2cqw; padding-bottom: 0; }
+  </style>
+</head>
+<body>
+  <div class="preview-frame">
+    <main class="portrait-board portrait-home">
+      <header class="portrait-masthead">
+        <time class="portrait-clock">15:00</time>
+        <span class="portrait-date">onsdag 9. desember</span>
+        <p class="portrait-header-greeting">God tur hjem</p>
+      </header>
+      <div class="portrait-body">
+        <section class="portrait-panel portrait-weather">
+          <div class="portrait-heading"><h2>Været</h2></div>
+          <div class="portrait-weather-main"><span class="portrait-weather-symbol">☁</span><strong class="portrait-temperature">12°</strong></div>
+          <p class="portrait-summary">Opphold på vei hjem</p>
+        </section>
+        <section class="portrait-panel portrait-departures">
+          <div class="portrait-heading"><h2>Avganger</h2></div>
+          <div class="portrait-departure-group">
+            <div class="portrait-group-header"><h3 class="portrait-group-heading">Buss · Marienlyst</h3></div>
+            <div class="portrait-departure"><span class="portrait-badge portrait-bus">20</span><strong class="portrait-destination">Skøyen</strong><span class="portrait-minutes">7 min</span></div>
+            <div class="portrait-departure"><span class="portrait-badge portrait-bus">28</span><strong class="portrait-destination">Fornebu</strong><span class="portrait-minutes">8 min</span></div>
+            <div class="portrait-departure"><span class="portrait-badge portrait-bus">25</span><strong class="portrait-destination">Kjelsås stasjon</strong><span class="portrait-minutes">8 min</span></div>
+            <div class="portrait-departure"><span class="portrait-badge portrait-bus">25</span><strong class="portrait-destination">Majorstuen</strong><span class="portrait-minutes">9 min</span></div>
+            <div class="portrait-departure"><span class="portrait-badge portrait-bus">20</span><strong class="portrait-destination">Galgeberg</strong><span class="portrait-minutes">10 min</span></div>
+          </div>
+          <div class="portrait-departure-group">
+            <div class="portrait-group-header"><h3 class="portrait-group-heading">T-bane · Majorstuen</h3><span class="portrait-track-heading">Spor</span></div>
+            <div class="portrait-departure portrait-departure-metro"><span class="portrait-badge portrait-metro portrait-metro-line-1">1</span><strong class="portrait-destination">Bergkrystallen</strong><span class="portrait-minutes">11 min</span><span class="portrait-track">1</span></div>
+            <div class="portrait-departure portrait-departure-metro"><span class="portrait-badge portrait-metro portrait-metro-line-2">2</span><strong class="portrait-destination">Østerås</strong><span class="portrait-minutes">11 min</span><span class="portrait-track">2</span></div>
+            <div class="portrait-departure portrait-departure-metro"><span class="portrait-badge portrait-metro portrait-metro-line-5">5</span><strong class="portrait-destination">Ringen via Tøyen</strong><span class="portrait-minutes">11 min</span><span class="portrait-track">1</span></div>
+            <div class="portrait-departure portrait-departure-metro"><span class="portrait-badge portrait-metro portrait-metro-line-5">5</span><strong class="portrait-destination">Ringen via Storo</strong><span class="portrait-minutes">12 min</span><span class="portrait-track">2</span></div>
+            <div class="portrait-departure portrait-departure-metro"><span class="portrait-badge portrait-metro portrait-metro-line-2">2</span><strong class="portrait-destination">Ellingsrudåsen</strong><span class="portrait-minutes">12 min</span><span class="portrait-track">1</span></div>
+            <div class="portrait-departure portrait-departure-metro"><span class="portrait-badge portrait-metro portrait-metro-line-3">3</span><strong class="portrait-destination">Kolsås</strong><span class="portrait-minutes">14 min</span><span class="portrait-track">2</span></div>
+          </div>
+          <div class="portrait-departure-group portrait-train-group" aria-live="off">
+            <div class="portrait-group-header"><h3 class="portrait-group-heading">Tog</h3><span id="train-source" class="portrait-train-source">Oslo S · RE11/RX11</span></div>
+            <div id="train-rows">
+              <div class="portrait-train-departure"><strong class="portrait-train-line">RX11</strong><strong class="portrait-destination">Skien</strong><span class="portrait-train-times"><s class="portrait-train-scheduled">15:05</s><strong class="portrait-train-expected">15:12</strong><span class="portrait-train-delay">+7 min</span></span></div>
+              <div class="portrait-train-departure"><strong class="portrait-train-line">RE11</strong><strong class="portrait-destination">Eidsvoll</strong><span class="portrait-train-times"><strong class="portrait-train-expected">15:24</strong></span></div>
+              <div class="portrait-train-departure"><strong class="portrait-train-line">RX11</strong><strong class="portrait-destination">Skien</strong><span class="portrait-train-times"><strong class="portrait-train-expected">15:33</strong></span></div>
+              <div class="portrait-train-departure"><strong class="portrait-train-line">RE11</strong><strong class="portrait-destination">Skien</strong><span class="portrait-train-times"><strong class="portrait-train-expected">15:39</strong></span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script>
+    const pages = [
+      {
+        label: "Oslo S · RE11/RX11",
+        rows: [
+          ["RX11", "Skien", "15:12", "15:05", "+7 min"],
+          ["RE11", "Eidsvoll", "15:24"],
+          ["RX11", "Skien", "15:33"],
+          ["RE11", "Skien", "15:39"]
+        ]
+      },
+      {
+        label: "Nationaltheatret → Ski",
+        rows: [
+          ["L2", "Ski", "15:10"],
+          ["R21", "Moss", "15:16"],
+          ["L2", "Ski", "15:26"],
+          ["L2", "Ski", "15:40"]
+        ]
+      },
+      {
+        label: "Nationaltheatret · RE11/RX11",
+        rows: [
+          ["RE11", "Eidsvoll", "15:18"],
+          ["RX11", "Skien", "15:35"],
+          ["RE11", "Skien", "15:41"],
+          ["RX11", "Skien", "16:07"]
+        ]
+      }
+    ];
+    let page = 0;
+    setInterval(() => {
+      page = (page + 1) % pages.length;
+      document.getElementById("train-source").textContent = pages[page].label;
+      const rows = document.getElementById("train-rows");
+      rows.replaceChildren(...pages[page].rows.map(([line, destination, time, scheduled, delay]) => {
+        const row = document.createElement("div");
+        row.className = "portrait-train-departure";
+        const code = document.createElement("strong");
+        code.className = "portrait-train-line";
+        code.textContent = line;
+        const place = document.createElement("strong");
+        place.className = "portrait-destination";
+        place.textContent = destination;
+        const times = document.createElement("span");
+        times.className = "portrait-train-times";
+        if (scheduled) {
+          const original = document.createElement("s");
+          original.className = "portrait-train-scheduled";
+          original.textContent = scheduled;
+          times.appendChild(original);
+        }
+        const expected = document.createElement("strong");
+        expected.className = "portrait-train-expected";
+        expected.textContent = time;
+        times.appendChild(expected);
+        if (delay) {
+          const late = document.createElement("span");
+          late.className = "portrait-train-delay";
+          late.textContent = delay;
+          times.appendChild(late);
+        }
+        row.append(code, place, times);
+        return row;
+      }));
+    }, 5000);
+  </script>
+</body>
+</html>

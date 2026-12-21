@@ -23,7 +23,7 @@ let config = {
 				timezone: "Europe/Oslo",
 				homeHour: 14,
 				homeMinute: 30,
-				walkMinutes: { Marienlyst: 5, Majorstuen: 10 }
+				walkMinutes: { Marienlyst: 5, Majorstuen: 10, "Oslo S": 10 }
 			}
 		},
 		{

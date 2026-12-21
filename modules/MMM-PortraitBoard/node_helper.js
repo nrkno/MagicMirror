@@ -1,18 +1,59 @@
 const NodeHelper = require("node_helper");
 
+const ENTUR_URL = "https://api.entur.io/journey-planner/v3/graphql";
+
 module.exports = NodeHelper.create({
 	start() {
 		this.timers = {};
+		this.trainTimers = {};
 	},
 
 	socketNotificationReceived(notification, payload) {
 		if (notification === "PORTRAIT_CONNECTIVITY_START") {
 			this.startConnectivity(payload);
-			return;
+		} else if (notification === "PORTRAIT_WEATHER_START") {
+			clearTimeout(this.timers[payload.identifier]);
+			this.fetchWeather(payload);
+		} else if (notification === "PORTRAIT_TRAINS_START") {
+			clearTimeout(this.trainTimers[payload.identifier]);
+			this.fetchTrains(payload);
 		}
-		if (notification !== "PORTRAIT_WEATHER_START") return;
-		clearTimeout(this.timers[payload.identifier]);
-		this.fetchWeather(payload);
+	},
+
+	async fetchTrains(config) {
+		const query = `{
+			stopPlace(id: "NSR:StopPlace:59872") {
+				estimatedCalls(timeRange: 72100, numberOfDepartures: 50, filters: [{ select: { lines: ["VYG:Line:RE11", "VYG:Line:RX11"] } }]) {
+					aimedDepartureTime
+					expectedDepartureTime
+					cancellation
+					destinationDisplay { frontText }
+					serviceJourney { journeyPattern { line { publicCode } } }
+				}
+			}
+		}`;
+		try {
+			const response = await fetch(ENTUR_URL, {
+				method: "POST",
+				headers: { "Content-Type": "application/json", "ET-Client-Name": "nrkno-magicmirror" },
+				body: JSON.stringify({ query })
+			});
+			if (!response.ok) throw new Error(`Entur returned HTTP ${response.status}`);
+			const result = await response.json();
+			if (result.errors || !result.data?.stopPlace) throw new Error(JSON.stringify(result.errors || "Oslo S not found"));
+			const trains = result.data.stopPlace.estimatedCalls
+				.filter((call) => !call.cancellation && ["RE11", "RX11"].includes(call.serviceJourney?.journeyPattern?.line?.publicCode))
+				.map((call) => ({
+					line: call.serviceJourney.journeyPattern.line.publicCode,
+					destination: call.destinationDisplay?.frontText || "–",
+					scheduledTime: call.aimedDepartureTime,
+					expectedTime: call.expectedDepartureTime
+				}));
+			this.sendSocketNotification("PORTRAIT_TRAINS", { identifier: config.identifier, trains });
+		} catch (error) {
+			console.error("[MMM-PortraitBoard] Entur trains:", error.message);
+		}
+		this.trainTimers[config.identifier] = setTimeout(() => this.fetchTrains(config), Math.max(30 * 1000, config.updateInterval));
 	},
 
 	// One shared check for all connected browsers; a new browser just gets the current state.

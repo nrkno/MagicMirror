@@ -14,7 +14,7 @@ button, input { font: inherit; }
 .calendar-control { display: flex; gap: 8px; align-items: center; cursor: pointer; }
 
 /* 9:16 portrait canvas: 2160 × 3840 at native 4K; scales as one unit for laptop preview. */
-.board { width: min(100vw, 56.25vh); aspect-ratio: 9 / 16; flex: none; container-type: inline-size; background: #05080e; display: grid; grid-template-rows: 11% 1fr; overflow: hidden; box-shadow: 0 14px 60px #0008; }
+.board { width: min(100vw, 56.25vh); aspect-ratio: 9 / 16; flex: none; container-type: inline-size; background: #000; display: grid; grid-template-rows: 11% 1fr; overflow: hidden; box-shadow: 0 14px 60px #0008; }
 .masthead { background: #103774; display: flex; justify-content: space-between; align-items: center; gap: 3cqw; padding: 3cqw 5cqw; }
 .heading-aside { letter-spacing: .08em; }
 .masthead-date { font-size: 3.7cqw; margin: 0; white-space: nowrap; }

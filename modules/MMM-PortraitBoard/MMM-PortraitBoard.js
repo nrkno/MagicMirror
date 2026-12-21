@@ -8,9 +8,11 @@ Module.register("MMM-PortraitBoard", {
 		weatherUpdateInterval: 30 * 60 * 1000,
 		weatherMaxAge: 90 * 60 * 1000,
 		departuresMaxAge: 2 * 60 * 1000,
-		walkMinutes: { Marienlyst: 5, Majorstuen: 10 },
+		trainUpdateInterval: 30 * 1000,
+		walkMinutes: { Marienlyst: 5, Majorstuen: 10, "Oslo S": 10 },
 		maxBusDepartures: 5,
 		maxMetroDepartures: 6,
+		maxTrainDepartures: 4,
 		// When the internet is unreachable, the board shows only the clock and date.
 		connectivityUrl: "https://api.entur.io/",
 		connectivityInterval: 30 * 1000,
@@ -26,6 +28,8 @@ Module.register("MMM-PortraitBoard", {
 		this.weatherReceivedAt = 0;
 		this.departures = [];
 		this.departuresReceivedAt = 0;
+		this.trains = [];
+		this.trainsReceivedAt = 0;
 		this.events = [];
 		this.online = true;
 		this.sendSocketNotification("PORTRAIT_CONNECTIVITY_START", {
@@ -39,6 +43,10 @@ Module.register("MMM-PortraitBoard", {
 			lon: this.config.lon,
 			updateInterval: this.config.weatherUpdateInterval
 		});
+		this.sendSocketNotification("PORTRAIT_TRAINS_START", {
+			identifier: this.identifier,
+			updateInterval: this.config.trainUpdateInterval
+		});
 		this.timer = setInterval(() => this.updateDom(0), 30 * 1000);
 	},
 
@@ -49,6 +57,10 @@ Module.register("MMM-PortraitBoard", {
 			this.updateDom(0);
 		} else if (notification === "PORTRAIT_CONNECTIVITY") {
 			this.online = payload.online;
+			this.updateDom(0);
+		} else if (notification === "PORTRAIT_TRAINS" && payload.identifier === this.identifier) {
+			this.trains = payload.trains;
+			this.trainsReceivedAt = Date.now();
 			this.updateDom(0);
 		}
 	},
@@ -172,15 +184,54 @@ Module.register("MMM-PortraitBoard", {
 		return group;
 	},
 
+	trainGroup(now) {
+		const group = this.element("div", "portrait-departure-group portrait-train-group");
+		const heading = this.element("div", "portrait-group-header");
+		heading.appendChild(this.element("h3", "portrait-group-heading", "Tog · Oslo S"));
+		group.appendChild(heading);
+		if (now - this.trainsReceivedAt > this.config.departuresMaxAge) {
+			group.appendChild(this.element("p", "portrait-unavailable", "Togavganger ikke tilgjengelige nå"));
+			return group;
+		}
+		const walk = this.config.walkMinutes["Oslo S"] || 0;
+		const reachable = this.trains
+			.filter((train) => ["RE11", "RX11"].includes(train.line) &&
+				(new Date(train.expectedTime).getTime() - now) / 60000 >= walk)
+			.sort((a, b) => new Date(a.expectedTime) - new Date(b.expectedTime))
+			.slice(0, this.config.maxTrainDepartures);
+		if (!reachable.length) group.appendChild(this.element("p", "portrait-unavailable", "Ingen tog innen rekkevidde"));
+		for (const train of reachable) {
+			const row = this.element("div", "portrait-train-departure");
+			row.appendChild(this.element("strong", "portrait-train-line", train.line));
+			row.appendChild(this.element("strong", "portrait-destination", train.destination));
+			const times = this.element("span", "portrait-train-times");
+			const scheduled = new Date(train.scheduledTime).getTime();
+			const expected = new Date(train.expectedTime).getTime();
+			const format = new Intl.DateTimeFormat("nb-NO", { timeZone: this.config.timezone, hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
+			if (Number.isFinite(scheduled) && expected - scheduled >= 60 * 1000) {
+				times.appendChild(this.element("s", "portrait-train-scheduled", format.format(scheduled)));
+				times.appendChild(this.element("strong", "portrait-train-expected", format.format(expected)));
+				times.appendChild(this.element("span", "portrait-train-delay", `+${Math.ceil((expected - scheduled) / 60000)} min`));
+			} else {
+				times.appendChild(this.element("strong", "portrait-train-expected", format.format(expected)));
+			}
+			row.appendChild(times);
+			group.appendChild(row);
+		}
+		return group;
+	},
+
 	departuresSection(now) {
 		const section = this.section("Avganger");
 		section.classList.add("portrait-departures");
 		if (now - this.departuresReceivedAt > this.config.departuresMaxAge) {
 			section.appendChild(this.element("p", "portrait-unavailable", "Avganger ikke tilgjengelige nå"));
+			section.appendChild(this.trainGroup(now));
 			return section;
 		}
 		section.appendChild(this.departureGroup("Buss", "Marienlyst", "bus", now));
 		section.appendChild(this.departureGroup("T-bane", "Majorstuen", "metro", now));
+		section.appendChild(this.trainGroup(now));
 		return section;
 	},
 
