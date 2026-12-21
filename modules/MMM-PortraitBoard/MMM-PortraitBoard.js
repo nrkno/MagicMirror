@@ -179,8 +179,8 @@ Module.register("MMM-PortraitBoard", {
 			section.appendChild(this.element("p", "portrait-unavailable", "Avganger ikke tilgjengelige nå"));
 			return section;
 		}
-		section.appendChild(this.departureGroup("Buss", "Marienlyst", "bus", now));
 		section.appendChild(this.departureGroup("T-bane", "Majorstuen", "metro", now));
+		section.appendChild(this.departureGroup("Buss", "Marienlyst", "bus", now));
 		return section;
 	},
 
