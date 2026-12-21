@@ -12,6 +12,10 @@ After=graphical-session.target
 
 [Service]
 WorkingDirectory=%h/Desktop/MagicMirror
+# User services cannot order after network-online.target, so wait for DNS here
+# (up to 60 s). Otherwise the first Yr/Ruter fetches fail at boot and the data
+# only appears after the modules' retry delay.
+ExecStartPre=/bin/sh -c 'for i in $(seq 1 30); do getent hosts api.met.no >/dev/null && exit 0; sleep 2; done; exit 0'
 ExecStart=%h/Desktop/MagicMirror/node_modules/.bin/electron js/electron.js --ozone-platform-hint=auto
 Restart=on-failure
 RestartSec=10
